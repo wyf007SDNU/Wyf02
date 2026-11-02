@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>口琴社活动简介</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f7f1e6;
+            --brown: #3a2a1e;
+            --brown-soft: #6b4f3a;
+            --gold: #c8a457;
+            --muted: #7d6b58;
+            --line: rgba(120, 90, 60, 0.18);
+            --card: rgba(255, 251, 242, 0.85);
+            --shadow: 0 24px 60px rgba(60, 40, 20, 0.18);
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", "Times New Roman", serif;
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(200, 164, 87, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 10%, rgba(107, 79, 58, 0.10), transparent 45%);
+            color: var(--brown);
+            line-height: 1.85;
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 45px 55px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部鎏金装饰线，和主页卡片风格统一 */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        h2 {
+            font-family: "Times New Roman", "Microsoft YaHei", serif;
+            font-size: 30px;
+            letter-spacing: 4px;
+            color: var(--brown);
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .info-list {
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .info-item strong {
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-right: 10px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 20px;
+            text-indent: 2em;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 13px 32px;
+            background: linear-gradient(120deg, #3a2a1e, #6b4f3a);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 24px rgba(60, 40, 20, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(60, 40, 20, 0.35);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 25px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>口琴社活动简介</h2>
+
+        <div class="info-list">
+            <div class="info-item">
+                <strong>活动名称</strong>
+                校园口琴日常排练 & 午后演奏会
+            </div>
+            <div class="info-item">
+                <strong>活动时间</strong>
+                2026 年 4 月
+            </div>
+            <div class="info-item">
+                <strong>活动地点</strong>
+                校园音乐教室 / 湖心亭长廊
+            </div>
+        </div>
+
+        <p class="desc">
+            这是口琴社春季学期的常规活动缩影。社员们利用课余时间聚在一起，从基础单音、气息控制到合奏配合，循序渐进地练习曲目。室内排练专注打磨细节，户外演出则更注重氛围与交流。
+        </p>
+        <p class="desc">
+            活动现场既有复音口琴的清新悠扬，也有布鲁斯口琴的随性慵懒，大家互相交流技巧、分享喜欢的曲目，在轻松的氛围里一起进步，也让更多同学感受到口琴的魅力。
+        </p>
+
+        <a href="wan-0207-work02.html" class="back-btn">返回口琴社招新网页</a>
+    </div>
+</body>
+</html>

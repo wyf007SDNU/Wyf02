@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>校园口琴社 2026 春季招新｜以琴会友，吹响青春</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --cream: #f7f1e6;
+        --cream-deep: #efe6d2;
+        --brown: #3a2a1e;
+        --brown-soft: #6b4f3a;
+        --gold: #c8a457;
+        --gold-bright: #e4c276;
+        --ink: #2b2118;
+        --muted: #7d6b58;
+        --line: rgba(120, 90, 60, 0.18);
+        --card: rgba(255, 251, 242, 0.82);
+        --shadow: 0 24px 60px rgba(60, 40, 20, 0.18);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Times New Roman", serif;
+        color: var(--ink);
+        line-height: 1.85;
+        overflow-x: hidden;
+        background-color: var(--cream);
+        background-image:
+            radial-gradient(circle at 15% 0%, rgba(200, 164, 87, 0.18), transparent 40%),
+            radial-gradient(circle at 85% 10%, rgba(107, 79, 58, 0.10), transparent 45%),
+            radial-gradient(circle at 50% 80%, rgba(228, 194, 118, 0.14), transparent 50%),
+            repeating-linear-gradient(0deg, rgba(120, 90, 60, 0.035) 0px, rgba(120, 90, 60, 0.035) 1px, transparent 1px, transparent 3px),
+            repeating-linear-gradient(90deg, rgba(120, 90, 60, 0.025) 0px, rgba(120, 90, 60, 0.025) 1px, transparent 1px, transparent 4px);
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            radial-gradient(circle at 20% 30%, rgba(200, 164, 87, 0.08), transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(107, 79, 58, 0.08), transparent 50%);
+        mix-blend-mode: multiply;
+        z-index: 0;
+    }
+
+    /* 顶部音频栏 + 黑胶唱片动效 */
+    .audio-bar {
+        position: fixed;
+        top: 16px;
+        left: 16px; /* 严格对应作业要求：左上角播放 */
+        z-index: 50;
+        background: rgba(255, 251, 242, 0.86);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 16px 8px 8px;
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--shadow);
+    }
+
+    /* 迷你黑胶唱片图标 */
+    .vinyl-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: 
+            radial-gradient(circle, var(--gold) 0%, var(--gold) 22%, #1a120b 23%, #1a120b 100%);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.1), 0 2px 6px rgba(0,0,0,0.15);
+        position: relative;
+        flex-shrink: 0;
+    }
+    .vinyl-icon::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255,255,255,0.15);
+    }
+    /* 播放时旋转动画 */
+    .vinyl-icon.playing {
+        animation: vinylSpin 8s linear infinite;
+    }
+    @keyframes vinylSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .audio-bar span {
+        font-size: 13px;
+        color: var(--muted);
+        letter-spacing: 2px;
+    }
+
+    audio {
+        width: 220px;
+        height: 32px;
+        filter: sepia(0.4) saturate(1.2) hue-rotate(5deg);
+    }
+
+    /* 首屏 Banner */
+    .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 640px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("banner_vinyl.jpg") center/cover no-repeat;
+        filter: brightness(1.03) saturate(1.1);
+        z-index: 0;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 30% 30%, rgba(255, 245, 220, 0.28), transparent 55%),
+            radial-gradient(circle at 70% 60%, rgba(200, 164, 87, 0.18), transparent 55%),
+            linear-gradient(180deg, rgba(247, 241, 230, 0.18), rgba(247, 241, 230, 0.62));
+        z-index: 1;
+    }
+
+    .hero-frame {
+        position: absolute;
+        inset: 24px;
+        border: 1px solid rgba(200, 164, 87, 0.35);
+        border-radius: 28px;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .hero-frame::before,
+    .hero-frame::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--gold);
+    }
+
+    .hero-frame::before {
+        top: -1px;
+        left: -1px;
+        border-right: none;
+        border-bottom: none;
+    }
+
+    .hero-frame::after {
+        bottom: -1px;
+        right: -1px;
+        border-left: none;
+        border-top: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        padding: 0 24px;
+        max-width: 900px;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        padding: 6px 14px;
+        border: 1px solid rgba(200, 164, 87, 0.45);
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 6px;
+        color: var(--brown-soft);
+        margin-bottom: 24px;
+        background: rgba(255, 251, 242, 0.72);
+        backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+        font-family: "Times New Roman", "Microsoft YaHei", serif;
+        font-size: clamp(44px, 7vw, 96px);
+        line-height: 1.02;
+        font-weight: 700;
+        letter-spacing: 8px;
+        margin-bottom: 18px;
+        background: linear-gradient(120deg, #3a2a1e 0%, #8a6a3a 45%, #c8a457 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 10px 30px rgba(60, 40, 20, 0.18);
+    }
+
+    .hero h1 span {
+        display: inline-block;
+        border-bottom: 4px double var(--gold);
+        padding-bottom: 6px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        color: var(--brown);
+        max-width: 640px;
+        margin: 0 auto 36px;
+        letter-spacing: 2px;
+        background: rgba(255, 251, 242, 0.65);
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 16px;
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 14px 34px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        letter-spacing: 3px;
+        transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: linear-gradient(120deg, #3a2a1e, #6b4f3a);
+        color: var(--cream);
+        box-shadow: 0 12px 30px rgba(60, 40, 20, 0.25);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(60, 40, 20, 0.35);
+        background: linear-gradient(120deg, #4d3828, #7d5f46);
+    }
+
+    .btn-ghost {
+        border-color: rgba(120, 90, 60, 0.35);
+        color: var(--brown);
+        background: rgba(255, 251, 242, 0.7);
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+        transform: translateY(-4px);
+        border-color: var(--gold);
+        color: var(--gold);
+    }
+
+    .scroll-hint {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: var(--muted);
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, 10px); }
+    }
+
+    /* 导航条 + 鎏金悬停下划线 */
+    .nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(247, 241, 230, 0.82);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-bar a {
+        color: var(--brown);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 3px;
+        padding: 8px 2px;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    /* 鎏金悬停下划线 */
+    .nav-bar a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+        transform: translateX(-50%);
+        transition: width 0.35s ease;
+        border-radius: 2px;
+    }
+
+    .nav-bar a:hover {
+        color: var(--gold);
+    }
+
+    .nav-bar a:hover::after {
+        width: 100%;
+    }
+
+    /* 通用区块 */
+    section {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 100px 24px;
+    }
+
+    .section-eyebrow {
+        font-family: "Times New Roman", serif;
+        font-size: 13px;
+        letter-spacing: 6px;
+        color: var(--gold);
+        margin-bottom: 14px;
+    }
+
+    h2 {
+        font-family: "Times New Roman", "Microsoft YaHei", serif;
+        font-size: clamp(30px, 4vw, 46px);
+        margin-bottom: 14px;
+        letter-spacing: 4px;
+        position: relative;
+        display: inline-block;
+        color: var(--brown);
+    }
+
+    h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 72px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        border-radius: 4px;
+    }
+
+    .lead {
+        font-size: 15px;
+        color: var(--muted);
+        margin-top: 24px;
+        max-width: 780px;
+        letter-spacing: 0.5px;
+    }
+
+    /* 卡片通用 */
+    .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 34px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        transition: transform 0.4s ease, border-color 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(200, 164, 87, 0.4);
+    }
+
+    /* 简介网格 */
+    .intro-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 22px;
+        margin-top: 40px;
+    }
+
+    .intro-card h3 {
+        margin-bottom: 12px;
+        font-family: "Times New Roman", serif;
+        color: var(--brown);
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .intro-card p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .icon-box {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(200, 164, 87, 0.22), rgba(107, 79, 58, 0.14));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(200, 164, 87, 0.3);
+    }
+
+    /* 活动表格 */
+    .table-wrap {
+        margin-top: 40px;
+        overflow-x: auto;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        background: var(--card);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: transparent;
+    }
+
+    th, td {
+        padding: 16px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--ink);
+    }
+
+    th {
+        background: linear-gradient(120deg, rgba(200, 164, 87, 0.18), rgba(107, 79, 58, 0.08));
+        color: var(--brown);
+        letter-spacing: 3px;
+        font-size: 14px;
+        font-family: "Times New Roman", serif;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover td {
+        background: rgba(200, 164, 87, 0.07);
+    }
+
+    .highlight-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        background: rgba(200, 164, 87, 0.16);
+        color: var(--brown);
+        border: 1px solid rgba(200, 164, 87, 0.35);
+        letter-spacing: 1px;
+    }
+
+    /* 风采展示 */
+    .showcase {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 30px;
+        margin-top: 40px;
+        align-items: center;
+    }
+
+    .showcase-img {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+    }
+
+    .showcase-img img {
+        width: 100%;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+
+    .showcase-img:hover img {
+        transform: scale(1.06);
+    }
+
+    .showcase-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba(43, 33, 24, 0.4));
+        pointer-events: none;
+    }
+
+    .showcase-text h3 {
+        font-family: "Times New Roman", serif;
+        font-size: 22px;
+        margin-bottom: 14px;
+        color: var(--brown);
+        letter-spacing: 3px;
+    }
+
+    .showcase-text p {
+        color: var(--muted);
+        margin-bottom: 12px;
+    }
+
+    .video-box {
+        margin-top: 40px;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        position: relative;
+    }
+
+    .video-box embed,
+    .video-box video {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        border: none;
+        background: var(--cream-deep);
+    }
+
+    /* 社员故事 */
+    .stories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+        margin-top: 40px;
+    }
+
+    .story-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 30px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.4s ease;
+    }
+
+    .story-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .story-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .story-card h3 {
+        font-family: "Times New Roman", serif;
+        color: var(--brown);
+        margin-bottom: 14px;
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .story-card p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* 报名表单 */
+    .signup-wrap {
+        margin-top: 40px;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        padding: 36px;
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    form table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 14px;
+    }
+
+    form td {
+        border: none;
+        padding: 10px 14px;
+        color: var(--ink);
+        font-size: 14px;
+    }
+
+    form td:first-child {
+        width: 18%;
+        color: var(--brown);
+        letter-spacing: 3px;
+        font-family: "Times New Roman", serif;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(200, 164, 87, 0.18);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .radio-group,
+    .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        padding: 12px 28px;
+        border-radius: 999px;
+        border: none;
+        font-size: 14px;
+        letter-spacing: 3px;
+        cursor: pointer;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        margin-right: 12px;
+    }
+
+    input[type="submit"] {
+        background: linear-gradient(120deg, #3a2a1e, #6b4f3a);
+        color: var(--cream);
+        box-shadow: 0 10px 24px rgba(60, 40, 20, 0.25);
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(60, 40, 20, 0.35);
+    }
+
+    input[type="reset"] {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+    }
+
+    input[type="reset"]:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+    }
+
+    /* 返回顶部 */
+    .back-top {
+        text-align: right;
+        margin-top: 30px;
+    }
+
+    .back-top a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 3px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        transition: all 0.3s;
+    }
+
+    .back-top a:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+    }
+
+    /* 页脚 */
+    footer {
+        text-align: center;
+        padding: 50px 24px;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        margin-top: 60px;
+        letter-spacing: 3px;
+        background: rgba(247, 241, 230, 0.6);
+    }
+
+    footer strong {
+        color: var(--gold);
+    }
+
+    /* 响应式 */
+    @media (max-width: 860px) {
+        .showcase {
+            grid-template-columns: 1fr;
+        }
+
+        form td:first-child {
+            width: auto;
+        }
+
+        .hero h1 {
+            letter-spacing: 4px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 左上角背景音乐 + 黑胶旋转动效 -->
+<div class="audio-bar">
+    <div class="vinyl-icon" id="vinylIcon"></div>
+    <audio id="bgMusic" src="harmonica_vinyl_bgm.mp3" controls loop autoplay>
+        您的浏览器不支持 audio 标签。
+    
+</div>
+
+<!-- 首屏 Banner -->
+<section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-frame"></div>
+    <div class="hero-content">
+        <div class="hero-tag">CAMPUS HARMONICA CLUB</div>
+        <h1>校园口琴社<br><span>2026 春季招新</span></h1>
+        <p>
+            一把口琴，装下整个青春的旋律。<br>
+            在这里，从单音到和弦，从独奏到合奏，<br>
+            我们一起把平凡的日子，吹成难忘的歌。
+        </p>
+        <div class="hero-buttons">
+            <a href="#signup" class="btn btn-primary">立即报名</a>
+            <a href="#show" class="btn btn-ghost">查看风采</a>
+        </div>
+    </div>
+    <div class="scroll-hint">↓ 向下探索</div>
+</section>
+
+<!-- 导航条（鎏金悬停线） -->
+<nav class="nav-bar">
+    <div class="nav-inner">
+        <a href="#intro">社团简介</a>
+        <a href="#activities">活动安排</a>
+        <a href="#show">风采展示</a>
+        <a href="#stories">社员故事</a>
+        <a href="#signup">在线报名</a>
+    </div>
+</nav>
+
+<!-- 一、社团简介 -->
+<section id="intro">
+    <div class="section-eyebrow">ABOUT US</div>
+    <h2>关于口琴社</h2>
+    <p class="lead">
+        校园口琴社成立于 2016 年，是一个以口琴为核心、以音乐为纽带的校园文艺社团。
+        我们相信，好的社团不只是教会大家一门乐器，更是让每一个人都能在这里找到表达自己的方式。
+    </p>
+
+    <div class="intro-grid">
+        <div class="card intro-card">
+            <div class="icon-box">🎼</div>
+            <h3>三种口琴方向</h3>
+            <p>覆盖复音、布鲁斯、半音阶口琴。从清新民谣到蓝调爵士，从古典名曲到流行改编，总能找到你喜欢的音色。</p>
+        </div>
+
+        <div class="card intro-card">
+            <div class="icon-box">🎯</div>
+            <h3>阶梯式训练</h3>
+            <p>从持琴姿势、气息控制、单音吹奏开始，逐步进入压音、舌堵、和弦与合奏训练，基础扎实，进阶更有方向。</p>
+        </div>
+
+        <div class="card intro-card">
+            <div class="icon-box">🎤</div>
+            <h3>舞台实践</h3>
+            <p>每学期举办春日快闪、期末专场、校际交流等活动，让社员拥有登台展示的机会，把练习变成真正的演出体验。</p>
+        </div>
+
+        <div class="card intro-card">
+            <div class="icon-box">💫</div>
+            <h3>温暖社群</h3>
+            <p>这里没有严格的门槛，也没有紧张的比较。大家一起练琴、分享曲谱、策划活动，在琴声里成为志同道合的朋友。</p>
+        </div>
+    </div>
+
+    <div class="back-top">
+        <a href="#top">返回顶部 ↑</a>
+    </div>
+</section>
+
+<!-- 二、活动安排 -->
+<section id="activities">
+    <div class="section-eyebrow">ACTIVITIES</div>
+    <h2>本学期活动安排</h2>
+    <p class="lead">
+        我们将本学期活动划分为入门教学、进阶训练、校园展示与期末演奏会四个阶段，
+        让新老社员都能找到适合自己的节奏。
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="4">口琴社 2026 春季学期活动安排表</th>
+                </tr>
+                <tr>
+                    <th>活动名称</th>
+                    <th>活动时间</th>
+                    <th>活动地点</th>
+                    <th>负责人</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>新成员见面会</td>
+                    <td>3 月第 2 周 周五晚 19:00</td>
+                    <td rowspan="2">学生活动中心 音乐教室 203</td>
+                    <td>林晓宇</td>
+                </tr>
+                <tr>
+                    <td>口琴基础教学公开课</td>
+                    <td>3 月第 3 周 周六下午 14:30</td>
+                    <td>陈雨桐</td>
+                </tr>
+                <tr>
+                    <td>春日校园口琴快闪</td>
+                    <td>4 月第 2 周 周日下午</td>
+                    <td>中心花园 湖心亭</td>
+                    <td>周子墨</td>
+                </tr>
+                <tr>
+                    <td>布鲁斯口琴进阶工坊</td>
+                    <td>5 月第 1 周 周六晚</td>
+                    <td>艺术楼 302 排练室</td>
+                    <td>江皓然</td>
+                </tr>
+                <tr>
+                    <td>「风与琴」期末专场演奏会</td>
+                    <td>6 月第 1 周 周六晚 19:00</td>
+                    <td>大学生活动中心 大礼堂</td>
+                    <td>苏清颜</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="lead" style="margin-top:24px;">
+        除此之外，社团每周三、周五晚为自由练习时段。活动若有调整，将通过社员群第一时间通知。
+        <span class="highlight-tag">欢迎参与策划</span>
+    </p>
+
+    <div class="back-top">
+        <a href="#top">返回顶部 ↑</a>
+    </div>
+</section>
+
+<!-- 三、风采展示 -->
+<section id="show">
+    <div class="section-eyebrow">GALLERY</div>
+    <h2>社团风采展示</h2>
+    <p class="lead">
+        从日常排练到舞台演出，这里记录着口琴社最真实、最动人的瞬间。
+    </p>
+
+    <div class="showcase">
+        <div class="showcase-img">
+            <a href="club_intro.html" target="_blank">
+                <img src="harmonica_show.jpg" alt="口琴社日常演奏照片" />
+            </a>
+        </div>
+
+        <div class="showcase-text card">
+            <h3>把日常，练成一场演奏会</h3>
+            <p>
+                图中为口琴社日常排练与校园演出的精彩瞬间。社员们从最基础的单音开始，
+                一步步练到完整曲目与团体合奏。每一次聚在一起练琴，都是在为更好的舞台做准备。
+            </p>
+            <p>
+                如果你也期待自己的琴声被听见，欢迎加入我们。无论是零基础新手，
+                还是有演奏经验的同学，都能在这里找到属于自己的位置。
+            </p>
+        </div>
+    </div>
+
+    <h3 style="margin-top:50px; letter-spacing:3px; color:var(--brown); font-family:'Times New Roman',serif;">🎬 社团宣传视频</h3>
+
+    <div class="video-box" style="text-align:center;">
+  <video
+    controls
+    poster="harmonica_show.jpg"
+    preload="metadata"
+    style="max-width:90%;width:820px;border-radius:14px;box-shadow:0 4px 18px rgba(139,109,72,0.25);"
+  >
+    <source src="harmonica_promo.mp4" type="video/mp4">
+    <p>你的浏览器不支持视频播放</p>
+  </video>
+</div>
+
+</section>
+
+<!-- 四、社员故事 -->
+<section id="stories">
+    <div class="section-eyebrow">STORIES</div>
+    <h2>社员故事</h2>
+    <p class="lead">
+        一把口琴，连接起不同背景的人。下面这些故事，也许就是你未来的大学生活片段。
+    </p>
+
+    <div class="stories">
+        <div class="story-card">
+            <h3>1. 零基础起步，三个月吹响第一首歌</h3>
+            <p>
+                小夏刚入社时连音阶都不太熟悉，但她从每天 15 分钟的长音练习开始，
+                跟着社团安排的基础课一步步练气息、练单音、练节奏。
+                三个月后的月度汇报上，她完整吹奏了《天空之城》。
+                下台那一刻，她真切地感受到：音乐真的可以把“我不行”变成“我可以”。
+            </p>
+        </div>
+
+        <div class="story-card">
+            <h3>2. 从紧张开口，到享受舞台</h3>
+            <p>
+                阿哲以前在众人面前讲话都会紧张。接触布鲁斯口琴后，
+                他开始把情绪放进音乐里。压音、转调、即兴段落，一点点建立起自信。
+                在去年的校园音乐节上，他第一次完成了独奏表演。
+                他说：“当琴声响起，我只需要专注于当下的旋律。”
+            </p>
+        </div>
+
+        <div class="story-card">
+            <h3>3. 因为口琴，认识一群朋友</h3>
+            <p>
+                很多社员都说，加入口琴社最大的收获，不只是学会乐器，
+                更是认识了一群愿意一起练琴、一起改谱、一起准备演出的朋友。
+                大家会约在草坪、湖心亭、音乐教室见面，
+                用同一首歌把彼此的大学生活串联起来。
+            </p>
+        </div>
+    </div>
+
+    <div class="back-top">
+        <a href="#top">返回顶部 ↑</a>
+    </div>
+</section>
+
+<!-- 五、在线报名 -->
+<section id="signup">
+    <div class="section-eyebrow">JOIN US</div>
+    <h2>在线报名表</h2>
+    <p class="lead">
+        请认真填写以下信息。提交后，社团将在 3 个工作日内通过短信或邮箱联系你，
+        通知入社见面会与后续安排。
+    </p>
+
+    <div class="signup-wrap">
+        <form action="#" method="post">
+            <table>
+                <tr>
+                    <td>姓名</td>
+                    <td><input type="text" name="username" placeholder="请输入你的姓名" required /></td>
+                </tr>
+                <tr>
+                    <td>性别</td>
+                    <td class="radio-group">
+                        <label><input type="radio" name="gender" value="男" checked /> 男</label>
+                        <label><input type="radio" name="gender" value="女" /> 女</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>出生日期</td>
+                    <td>
+                        <input type="text" name="year" size="6" placeholder="年" />
+                        <input type="text" name="month" size="3" placeholder="月" />
+                        <input type="text" name="day" size="3" placeholder="日" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>联系方式</td>
+                    <td>
+                        手机：<input type="text" name="phone" placeholder="请输入手机号" required /><br><br>
+                        邮箱：<input type="email" name="email" placeholder="example@mail.com" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>口琴基础</td>
+                    <td class="radio-group">
+                        <label><input type="radio" name="base" value="零基础" checked /> 零基础</label>
+                        <label><input type="radio" name="base" value="入门" /> 会简单单音曲目</label>
+                        <label><input type="radio" name="base" value="进阶" /> 可独立独奏</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>兴趣方向</td>
+                    <td class="checkbox-group">
+                        <label><input type="checkbox" name="hobby" value="复音口琴" /> 复音口琴</label>
+                        <label><input type="checkbox" name="hobby" value="布鲁斯口琴" /> 布鲁斯口琴</label>
+                        <label><input type="checkbox" name="hobby" value="半音阶口琴" /> 半音阶口琴</label>
+                        <label><input type="checkbox" name="hobby" value="合奏" /> 团体合奏</label>
+                        <label><input type="checkbox" name="hobby" value="改编" /> 曲目改编与创作</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>年级</td>
+                    <td>
+                        <select name="grade">
+                            <option value="大一" selected>大一</option>
+                            <option value="大二">大二</option>
+                            <option value="大三">大三</option>
+                            <option value="大四">大四</option>
+                            <option value="研究生">研究生</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>自我介绍</td>
+                    <td>
+                        <textarea name="intro" placeholder="请简单介绍自己，以及你为什么想加入口琴社……"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td>活动安排</td>
+                    <td class="radio-group">
+                        <label><input type="radio" name="obey" value="是" checked /> 服从社团活动安排</label>
+                        <label><input type="radio" name="obey" value="否" /> 暂不服从</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>提交</td>
+                    <td>
+                        <input type="submit" value="提交报名" />
+                        <input type="reset" value="重置表单" />
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <div class="back-top">
+        <a href="#top">返回顶部 ↑</a>
+    </div>
+</section>
+
+<footer>
+    校园口琴社 © 2026 春季招新 · 用琴声点亮青春<br>
+    <strong>以琴会友，吹响青春</strong>
+</footer>
+
+<!-- 极简 JS：控制黑胶唱片随音乐播放/暂停旋转 -->
+<script>
+    const music = document.getElementById('bgMusic');
+    const vinyl = document.getElementById('vinylIcon');
+
+    // 播放时添加旋转类
+    music.addEventListener('play', () => {
+        vinyl.classList.add('playing');
+    });
+
+    // 暂停时移除旋转类
+    music.addEventListener('pause', () => {
+        vinyl.classList.remove('playing');
+    });
+</script>
+
+</body>
+</html>

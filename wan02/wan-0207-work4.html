@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -376,7 +377,7 @@
                 <p>线上零食特产专场</p>
                 <h2>各地美味零食随心选购</h2>
                 <p>精选坚果、糖果、巧克力网红特产，限时段立减优惠，一键加入购物车结算</p>
-                <button class="banner-btn">去选购商品 →</button>
+                <button class="banner-btn" onclick="goShopping()">去选购商品 →</button>
             </div>
             <div class="banner-emoji">🥜 🍿 🍪</div>
         </div>
@@ -440,7 +441,7 @@
         </div>
 
         <div class="goods-title">🍘 商品列表</div>
-        <div class="goods-grid">
+        <div class="goods-grid" id="goodsGrid">
             <div class="goods-card">
                 <div class="goods-img-box">
                     <img src="images/爆米花.jpg" alt="爆米花" onerror="this.remove();this.parentNode.innerText='🍿'">
@@ -600,7 +601,7 @@
                 html += `
                 <div class="cart-item">
                     <div class="cart-left">
-                        <img src="${p.img}" alt="${p.name}" onerror="this.remove()">
+                        <img src="${p.img}" alt="${p.name}">
                         <span>${p.name}</span>
                     </div>
                     <input class="cart-count" type="number" min="0" value="${item.count}" onchange="modifyCount(${item.pid},this.value)">
@@ -698,6 +699,13 @@
             noticeDom.innerText = "当前不在优惠时段";
         }
         calcAllBillCost(d);
+    }
+
+    function goShopping(){
+        document.getElementById("goodsGrid").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
     }
 
     loadLocalCar();

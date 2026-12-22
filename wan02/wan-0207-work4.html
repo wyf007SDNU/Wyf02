@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零食特产商城</title>
+    <style>
+        :root {
+            --main-green: #247048;
+            --light-green: #e8f5ec;
+            --text-dark: #20382c;
+            --text-gray: #6b7b72;
+            --warn-orange: #d46b38;
+            --white: #ffffff;
+            --border: #ddece2;
+            --shadow: 0 4px 16px rgba(36, 112, 72, 0.08);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f4f9f6;
+            color: var(--text-dark);
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .logo-title h1 {
+            color: var(--main-green);
+            font-size: 28px;
+        }
+        .logo-title p {
+            color: var(--text-gray);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+        .header-right {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .tag-tip {
+            color: var(--main-green);
+            font-weight: 500;
+        }
+        .cart-tag {
+            padding: 6px 12px;
+            background: var(--light-green);
+            border-radius: 99px;
+            font-size: 14px;
+        }
+        /* 横幅 */
+        .banner {
+            background: linear-gradient(135deg, #e8f5ec, #f4f9e9);
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .banner-left h2 {
+            font-size: 34px;
+            margin: 8px 0 12px;
+            color: var(--text-dark);
+        }
+        .banner-left p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        .banner-btn {
+            background: var(--main-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .banner-emoji {
+            font-size: 56px;
+            display: flex;
+            gap: 12px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        /* 时钟 */
+        .clock-wrap {
+            text-align: center;
+        }
+        .clock-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid #d8e9df;
+            margin: 0 auto 20px;
+            position: relative;
+            background: #fff;
+        }
+        .clock-num {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding-top: 8px;
+            font-size: 16px;
+        }
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: center bottom;
+            border-radius: 4px;
+        }
+        .hour {
+            width: 6px;
+            height: 60px;
+            background: #20382c;
+            margin-left: -3px;
+        }
+        .minute {
+            width: 4px;
+            height: 80px;
+            background: #348c5b;
+            margin-left: -2px;
+        }
+        .second {
+            width: 2px;
+            height: 90px;
+            background: #d46b38;
+            margin-left: -1px;
+        }
+        .pin {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--warn-orange);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .time-digital {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--main-green);
+            margin-bottom: 8px;
+        }
+        .time-date {
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+        .time-notice {
+            background: var(--light-green);
+            padding: 10px;
+            border-radius: 12px;
+            color: var(--main-green);
+        }
+        /* 购物车 */
+        .cart-empty {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-gray);
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-left img {
+            width: 48px;
+            height: 36px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .cart-count {
+            width: 52px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+        }
+        .remove-btn {
+            background: #ffebe7;
+            color: #d46b38;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .bill-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+        .bill-final {
+            border-top: 1px dashed var(--border);
+            margin-top: 8px;
+            padding-top: 12px;
+        }
+        .bill-final span:last-child {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--warn-orange);
+        }
+        .checkout-btn {
+            width: 100%;
+            margin-top: 16px;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: var(--main-green);
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .msg {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--main-green);
+        }
+        /* 商品列表 */
+        .goods-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0 16px;
+        }
+        .goods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .goods-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .goods-img-box {
+            height: 180px;
+            background: #f8fcf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        .goods-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .goods-body {
+            padding: 16px;
+        }
+        .goods-name {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .goods-desc {
+            color: var(--text-gray);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .goods-price {
+            color: var(--warn-orange);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .add-cart {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--main-green);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* 规则面板 */
+        .rule-card {
+            margin-top: 24px;
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .rule-cell {
+            background: var(--light-green);
+            padding: 16px;
+            border-radius: 14px;
+        }
+        .rule-cell b {
+            color: var(--main-green);
+            display: block;
+            margin-bottom: 6px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+        @media(max-width:900px){
+            .two-col {grid-template-columns: 1fr;}
+            .goods-grid {grid-template-columns: repeat(2,1fr);}
+            .rule-grid {grid-template-columns: 1fr;}
+        }
+        @media(max-width:540px){
+            .goods-grid {grid-template-columns: 1fr;}
+            .banner {flex-direction: column;align-items: flex-start;}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-title">
+                <h1>零食特产商城</h1>
+                <p>SNACK SPECIALTY MALL</p>
+            </div>
+            <div class="header-right">
+                <div class="tag-tip">🍟 专属时间优惠</div>
+                <div class="cart-tag">🛒 购物车</div>
+            </div>
+        </header>
+
+        <div class="banner">
+            <div class="banner-left">
+                <p>线上零食特产专场</p>
+                <h2>各地美味零食随心选购</h2>
+                <p>精选坚果、糖果、巧克力网红特产，限时段立减优惠，一键加入购物车结算</p>
+                <button class="banner-btn">去选购商品 →</button>
+            </div>
+            <div class="banner-emoji">🥜 🍿 🍪</div>
+        </div>
+
+        <div class="two-col">
+            <!-- 时钟面板 -->
+            <div class="card">
+                <div class="card-title">⏱️ 当前系统时间</div>
+                <div class="clock-wrap">
+                    <div class="clock-circle">
+                        <div class="clock-num">12</div>
+                        <div class="clock-num" style="transform:rotate(30deg)">1</div>
+                        <div class="clock-num" style="transform:rotate(60deg)">2</div>
+                        <div class="clock-num" style="transform:rotate(90deg)">3</div>
+                        <div class="clock-num" style="transform:rotate(120deg)">4</div>
+                        <div class="clock-num" style="transform:rotate(150deg)">5</div>
+                        <div class="clock-num" style="transform:rotate(180deg)">6</div>
+                        <div class="clock-num" style="transform:rotate(210deg)">7</div>
+                        <div class="clock-num" style="transform:rotate(240deg)">8</div>
+                        <div class="clock-num" style="transform:rotate(270deg)">9</div>
+                        <div class="clock-num" style="transform:rotate(300deg)">10</div>
+                        <div class="clock-num" style="transform:rotate(330deg)">11</div>
+                        <div class="hand hour" id="hHand"></div>
+                        <div class="hand minute" id="mHand"></div>
+                        <div class="hand second" id="sHand"></div>
+                        <div class="pin"></div>
+                    </div>
+                    <div class="time-digital" id="digTime">00:00:00.000</div>
+                    <div class="time-date" id="dateInfo">----</div>
+                    <div class="time-notice" id="timeNotice">当前不在优惠时段</div>
+                </div>
+            </div>
+
+            <!-- 购物车 -->
+            <div class="card">
+                <div class="card-title">🛒 我的购物车</div>
+                <div id="shopCarWrap"></div>
+                <div class="bill-line">
+                    <span>商品总额:</span>
+                    <span id="sumGoods">¥0.00</span>
+                </div>
+                <div class="bill-line">
+                    <span>配送费:</span>
+                    <span id="deliverFee">¥0.00</span>
+                </div>
+                <div class="bill-line">
+                    <span>金额优惠:</span>
+                    <span id="moneyReduce">¥0.00</span>
+                </div>
+                <div class="bill-line">
+                    <span>⏰ 时间优惠:</span>
+                    <span id="timeReduce">¥0.00</span>
+                </div>
+                <div class="bill-line bill-final">
+                    <span>应付总金额:</span>
+                    <span id="finalAll">¥0.00</span>
+                </div>
+                <div class="msg" id="msgBox"></div>
+                <button class="checkout-btn" onclick="doCheckout()">确认结算</button>
+            </div>
+        </div>
+
+        <div class="goods-title">🍘 商品列表</div>
+        <div class="goods-grid">
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/爆米花.jpg" alt="爆米花" onerror="this.remove();this.parentNode.innerText='🍿'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">爆米花</div>
+                    <div class="goods-desc">香甜酥脆爆米花</div>
+                    <div class="goods-price">¥25.00</div>
+                    <button class="add-cart" onclick="pushToCar(0)">加入购物车</button>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/饼干.jpg" alt="饼干" onerror="this.remove();this.parentNode.innerText='🍪'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">饼干</div>
+                    <div class="goods-desc">奶香曲奇饼干</div>
+                    <div class="goods-price">¥22.00</div>
+                    <button class="add-cart" onclick="pushToCar(1)">加入购物车</button>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/汉堡.jpg" alt="汉堡" onerror="this.remove();this.parentNode.innerText='🍔'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">汉堡</div>
+                    <div class="goods-desc">牛肉汉堡</div>
+                    <div class="goods-price">¥32.00</div>
+                    <button class="add-cart" onclick="pushToCar(2)">加入购物车</button>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/坚果.jpg" alt="坚果" onerror="this.remove();this.parentNode.innerText='🥜'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">坚果</div>
+                    <div class="goods-desc">混合坚果</div>
+                    <div class="goods-price">¥35.00</div>
+                    <button class="add-cart" onclick="pushToCar(3)">加入购物车</button>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/巧克力.jpg" alt="巧克力" onerror="this.remove();this.parentNode.innerText='🍫'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">巧克力</div>
+                    <div class="goods-desc">丝滑巧克力</div>
+                    <div class="goods-price">¥28.00</div>
+                    <button class="add-cart" onclick="pushToCar(4)">加入购物车</button>
+                </div>
+            </div>
+            <div class="goods-card">
+                <div class="goods-img-box">
+                    <img src="images/糖果.jpg" alt="糖果" onerror="this.remove();this.parentNode.innerText='🍬'">
+                </div>
+                <div class="goods-body">
+                    <div class="goods-name">糖果</div>
+                    <div class="goods-desc">多彩水果糖</div>
+                    <div class="goods-price">¥18.00</div>
+                    <button class="add-cart" onclick="pushToCar(5)">加入购物车</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="rule-card">
+            <div class="card-title">📋 商城结算规则</div>
+            <div class="rule-grid">
+                <div class="rule-cell">
+                    <b>💰 金额阶梯优惠</b>
+                    <p>总额＜59元：免配送费<br>59 ≤ 总额＜99元：加收6元配送费<br>≥99元：立减10元，免配送费</p>
+                </div>
+                <div class="rule-cell">
+                    <b>⏰ 限时优惠</b>
+                    <p>12:00‑14:00 单订单减3元<br>20:00‑23:00 单订单减6元<br>按浏览器本地时间自动判定</p>
+                </div>
+                <div class="rule-cell">
+                    <b>🧮 结算公式</b>
+                    <p>应付 = 商品总额 + 配送费 − 金额优惠 − 时间优惠<br>最低不会小于0元</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>零食特产商城｜纯前端模拟，无真实支付</footer>
+    </div>
+
+<script>
+    const snackProductList = [
+        {name:"爆米花",price:25.00,img:"images/爆米花.jpg",emoji:"🍿"},
+        {name:"饼干",price:22.00,img:"images/饼干.jpg",emoji:"🍪"},
+        {name:"汉堡",price:32.00,img:"images/汉堡.jpg",emoji:"🍔"},
+        {name:"坚果",price:35.00,img:"images/坚果.jpg",emoji:"🥜"},
+        {name:"巧克力",price:28.00,img:"images/巧克力.jpg",emoji:"🍫"},
+        {name:"糖果",price:18.00,img:"images/糖果.jpg",emoji:"🍬"}
+    ];
+    const timeRuleConfig = {
+        t1Start:12,t1End:14,reduce1:3,
+        t2Start:20,t2End:23,reduce2:6
+    };
+    let shopCarData = [];
+    const storageKey = "snack-mall-v7";
+
+    function loadLocalCar(){
+        const raw = localStorage.getItem(storageKey);
+        if(!raw) return;
+        try {
+            const arr = JSON.parse(raw);
+            if(Array.isArray(arr)) shopCarData = arr;
+        }catch(e){ shopCarData = []; }
+    }
+    function saveLocalCar(){
+        localStorage.setItem(storageKey,JSON.stringify(shopCarData));
+    }
+
+    function pushToCar(pid){
+        const idx = shopCarData.findIndex(i=>i.pid === pid);
+        if(idx >= 0){
+            shopCarData[idx].count += 1;
+        }else{
+            shopCarData.push({pid:pid,count:1});
+        }
+        saveLocalCar();
+        renderShopCarPanel();
+    }
+    function modifyCount(pid,val){
+        const idx = shopCarData.findIndex(i=>i.pid === pid);
+        if(idx === -1) return;
+        val = Number(val);
+        if(isNaN(val) || val < 0) val = 0;
+        if(val === 0){
+            shopCarData.splice(idx,1);
+        }else{
+            shopCarData[idx].count = val;
+        }
+        saveLocalCar();
+        renderShopCarPanel();
+    }
+    function removeItemCar(pid){
+        const idx = shopCarData.findIndex(i=>i.pid === pid);
+        if(idx >= 0) shopCarData.splice(idx,1);
+        saveLocalCar();
+        renderShopCarPanel();
+    }
+
+    function renderShopCarPanel(){
+        const wrapDom = document.getElementById("shopCarWrap");
+        if(shopCarData.length === 0){
+            wrapDom.innerHTML = `<div class="cart-empty">🛒购物车是空的，请选购零食商品</div>`;
+        }else{
+            let html = "";
+            shopCarData.forEach(item=>{
+                const p = snackProductList[item.pid];
+                const sub = (p.price * item.count).toFixed(2);
+                html += `
+                <div class="cart-item">
+                    <div class="cart-left">
+                        <img src="${p.img}" alt="${p.name}" onerror="this.remove()">
+                        <span>${p.name}</span>
+                    </div>
+                    <input class="cart-count" type="number" min="0" value="${item.count}" onchange="modifyCount(${item.pid},this.value)">
+                    <span>¥${sub}</span>
+                    <button class="remove-btn" onclick="removeItemCar(${item.pid})">移除</button>
+                </div>`;
+            });
+            wrapDom.innerHTML = html;
+        }
+        const now = new Date();
+        calcAllBillCost(now);
+    }
+
+    function getCurrentTimeReduceMoney(d){
+        const h = d.getHours();
+        if(h >= timeRuleConfig.t1Start && h < timeRuleConfig.t1End) return timeRuleConfig.reduce1;
+        if(h >= timeRuleConfig.t2Start && h < timeRuleConfig.t2End) return timeRuleConfig.reduce2;
+        return 0;
+    }
+
+    function calcAllBillCost(nowDate){
+        const sumDom = document.getElementById("sumGoods");
+        const delDom = document.getElementById("deliverFee");
+        const moneyRedDom = document.getElementById("moneyReduce");
+        const timeRedDom = document.getElementById("timeReduce");
+        const finalDom = document.getElementById("finalAll");
+
+        let goodsTotal = 0;
+        shopCarData.forEach(item=>{
+            goodsTotal += snackProductList[item.pid].price * item.count;
+        });
+        goodsTotal = Number(goodsTotal.toFixed(2));
+
+        let deliverCost = 0;
+        let moneyReduceVal = 0;
+        if(goodsTotal < 59){
+            deliverCost = 0;
+            moneyReduceVal = 0;
+        }else if(goodsTotal >=59 && goodsTotal <99){
+            deliverCost = 6;
+            moneyReduceVal = 0;
+        }else if(goodsTotal >=99){
+            deliverCost = 0;
+            moneyReduceVal = 10;
+        }
+        let timeReduceVal = getCurrentTimeReduceMoney(nowDate);
+        let finalPrice = goodsTotal + deliverCost - moneyReduceVal - timeReduceVal;
+        if(finalPrice < 0) finalPrice = 0;
+        finalPrice = Number(finalPrice.toFixed(2));
+
+        sumDom.innerText = "¥"+goodsTotal.toFixed(2);
+        delDom.innerText = "¥"+deliverCost.toFixed(2);
+        moneyRedDom.innerText = "-¥"+moneyReduceVal.toFixed(2);
+        timeRedDom.innerText = "-¥"+timeReduceVal.toFixed(2);
+        finalDom.innerText = "¥"+finalPrice.toFixed(2);
+    }
+
+    function doCheckout(){
+        const msg = document.getElementById("msgBox");
+        if(shopCarData.length === 0){
+            msg.innerText = "⚠️购物车为空，不能结算！";
+            return;
+        }
+        msg.innerText = "✅模拟结算成功！前端演示，无真实支付。刷新页面清空购物车。";
+    }
+
+    function refreshClock(){
+        const d = new Date();
+        const h = d.getHours();
+        const m = d.getMinutes();
+        const s = d.getSeconds();
+        const ms = d.getMilliseconds();
+
+        const hDeg = (h%12)*30 + m*0.5 + s/120;
+        const mDeg = m*6 + s*0.1;
+        const sDeg = s*6 + ms * 0.006;
+        document.getElementById("hHand").style.transform = `translateX(-50%) rotate(${hDeg}deg)`;
+        document.getElementById("mHand").style.transform = `translateX(-50%) rotate(${mDeg}deg)`;
+        document.getElementById("sHand").style.transform = `translateX(-50%) rotate(${sDeg}deg)`;
+
+        const hh = String(h).padStart(2,"0");
+        const mm = String(m).padStart(2,"0");
+        const ss = String(s).padStart(2,"0");
+        const mss = String(ms).padStart(3,"0");
+        document.getElementById("digTime").innerText = `${hh}:${mm}:${ss}.${mss}`;
+
+        const weekArr = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+        document.getElementById("dateInfo").innerText = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${weekArr[d.getDay()]}`;
+
+        const tRed = getCurrentTimeReduceMoney(d);
+        const noticeDom = document.getElementById("timeNotice");
+        if(tRed > 0){
+            noticeDom.innerText = `🔥 当前限时优惠，立减${tRed}元！`;
+        }else{
+            noticeDom.innerText = "当前不在优惠时段";
+        }
+        calcAllBillCost(d);
+    }
+
+    loadLocalCar();
+    renderShopCarPanel();
+    refreshClock();
+    setInterval(refreshClock, 30);
+</script>
+</body>
+</html>
